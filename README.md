@@ -19,7 +19,7 @@ This repository contains reusable skills for career workflows such as reviewing 
 
 ## Install
 
-Copy a skill folder into the skills directory supported by your AI assistant. For example, in assistants that load project-level Agent Skills, copy the selected folder under [4m.agents/skills/[0m in your project. Then start a conversation by describing the task and provide the files or links the skill needs.
+Copy a skill folder into the skills directory supported by your AI assistant. For example, in assistants that load project-level Agent Skills, copy the selected folder under the project-level .agents/skills/ directory. Then start a conversation by describing the task and provide the files or links the skill needs.
 
 Each skill is self-contained in its own folder and can be installed independently.
 
