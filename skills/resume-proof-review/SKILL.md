@@ -41,6 +41,10 @@ Return the review in this order:
 
 Do not give a single truthfulness score, employability score, or pass/fail verdict. Do not rewrite facts to make the user sound more senior. Ask for missing context instead of guessing. The user makes the final decision about what to include.
 
+## Output
+
+Evidence-linked findings, uncertainties, and suggested truthful resume edits.
+
 ## Example request
 
 > Review my resume against these three GitHub repositories and my portfolio. Tell me which claims are clearly supported, which are hard to verify, and how I can improve the resume without adding anything untrue.

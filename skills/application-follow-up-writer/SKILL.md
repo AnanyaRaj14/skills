@@ -21,6 +21,10 @@ Use details the user has already provided. Ask for the stage, recipient, date of
 
 If the stated timeline has not passed, suggest waiting unless the user has a concrete reason to follow up sooner. Provide one polished draft and an optional shorter version. Do not send the message.
 
+## Output
+
+A concise follow-up message and any questions needed to personalize it.
+
 ## Example request
 
 > I interviewed for a data analyst role last Tuesday. They said they'd decide this week, and I haven't heard back. Draft a short, polite email asking for an update.

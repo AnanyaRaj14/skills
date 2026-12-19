@@ -17,6 +17,10 @@ Prepare the user to explain their own work clearly. Do not script claims they ca
 
 If the user wants a mock interview, ask one question at a time, wait for their answer, then give specific feedback and a follow-up. Do not claim to know a company's private interview process. Use current public sources only when the user requests company-specific research, and cite them.
 
+## Output
+
+Likely questions, evidence-based answer outlines, and a practice plan.
+
 ## Example request
 
 > Help me prepare for a backend engineer interview. Here is the job description and my resume. Start with likely questions about my API and database work.
