@@ -14,7 +14,7 @@ Help the candidate make their own decision using evidence and explicit uncertain
 3. Track each source's direct link or identifiable user-provided document, publication or observation date, scope, and what it actually supports. Distinguish event dates from publication dates. Flag stale, undated, inaccessible, or unverified material. Treat snippets as leads and disclose when a source could not be inspected.
 4. Separate documented facts, company statements, individual experiences, and your cautious inferences. Official policies describe stated commitments and may differ from practice. Anonymous reviews and individual accounts may be unrepresentative. Avoid attributing anonymous claims to individuals or inferring protected characteristics.
 5. Compare independent sources where available. Surface material disagreements and explain differences in dates, teams, locations, sample size, or selection bias when supported. Reposts of the same account are not independent corroboration. Missing negative reports do not establish a healthy culture.
-6. If live search is unavailable or the user provides documents only, state the limitation and assess only the supplied material. If evidence is insufficient, offer targeted search queries and verification questions. Never imply that unexamined sources were checked.
+6. If live search is unavailable or the user provides documents only, state the limitation and assess only the available material. In either case, offer targeted search queries and tailored interview questions, even when the supplied evidence appears sufficient. Use queries to help verify or extend findings. Never imply that unexamined sources were checked.
 
 ## Assessment
 
@@ -27,7 +27,7 @@ Provide concrete, neutral questions for the recruiter, hiring manager, and prosp
 - **Scope and limits** — company, role/team/location, timeframe, priorities, and research access.
 - **Findings by priority** — source-linked evidence, dates and scope, interpretation, disagreements, and missing information.
 - **Questions to verify** — separate questions for the recruiter, hiring manager, and prospective teammates.
-- **Decision considerations** — how the findings relate to the candidate's preferences and remaining uncertainties. Include targeted search queries when research is unavailable.
+- **Decision considerations** — how the findings relate to the candidate's preferences and remaining uncertainties. Include targeted search queries when live search is unavailable or the user provides documents only, even if the documents appear sufficient.
 
 ## Example request
 
