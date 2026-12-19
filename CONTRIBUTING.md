@@ -33,4 +33,10 @@ python3 scripts/validate_skills.py
 
 Open a pull request against `main` describing the user problem, your changes, and how you checked them. Include example prompts and describe any manual evaluation. CI validates the skill structure; maintainers review content and may request changes. There is no guaranteed review or response time. By submitting a contribution, you agree to license it under the repository's MIT license and confirm you have the right to submit it.
 
-When your pull request is ready for feedback, mark it ready for review if it is a draft and add the `ready for review` label if you have permission. If you cannot add labels, mention in the pull request that it is ready and ask a maintainer to apply the label. The label helps maintainers find the pull request; it does not request a specific reviewer.\n\nFor pull requests from external forks, GitHub Actions requires a maintainer to approve the workflow before CI runs. Checks may remain pending until that approval; a maintainer can review and approve the run from the pull request.
+When your pull request is ready for feedback, mark it ready for review if it is a draft and add the `ready for review` label if you have permission. If you cannot add labels, mention in the pull request that it is ready and ask a maintainer to apply the label. The label helps maintainers find the pull request; it does not request a specific reviewer.
+
+For pull requests from external forks, GitHub Actions requires a maintainer to approve the workflow before CI runs. Checks may remain pending until that approval; a maintainer can review and approve the run from the pull request.
+
+## Questions and contact
+
+For any questions, reach out to [team.presio@auraverse.club](mailto:team.presio@auraverse.club).
