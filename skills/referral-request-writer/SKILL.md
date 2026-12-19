@@ -24,6 +24,10 @@ Write a short message that:
 
 Provide one polished draft and, when useful, a shorter version. Keep the user's voice and requested language. Do not overstate familiarity, praise the recipient excessively, pressure them, or suggest mass-sending the same message. Do not send the message.
 
+## Output
+
+A short referral request grounded in the user’s experience and relationship.
+
 ## Example request
 
 > Write a short LinkedIn message asking an alumnus I have not met for a referral to this backend role. I have two years of Go and PostgreSQL experience and built payment APIs at my current company.

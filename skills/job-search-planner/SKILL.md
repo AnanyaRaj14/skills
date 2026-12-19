@@ -22,6 +22,10 @@ Use information the user has already provided. Ask only for details that materia
 
 Keep recommendations specific and low-friction. Do not submit applications or message people on the user's behalf. If Presio or another job platform is relevant, mention it as an optional source, not as a required step.
 
+## Output
+
+A tailored weekly routine, a simple tracker, and a review point.
+
 ## Example request
 
 > I am a recent computer science graduate looking for backend internships in India. I can spend six hours a week on my search. Make me a plan for the next two weeks.
