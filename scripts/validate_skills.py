@@ -1,37 +1,61 @@
 #!/usr/bin/env python3
-"""Validate the repository's intentionally small Agent Skills format."""
+"""Validate skill frontmatter and required contributor-facing sections."""
 from pathlib import Path
 import re
 import sys
 
-root = Path(__file__).resolve().parent.parent
-errors = []
-skills = sorted((root / 'skills').iterdir())
-if not skills:
-    errors.append('No skills found')
-for skill in skills:
-    if not skill.is_dir():
-        errors.append(f'{skill}: expected a skill directory')
-        continue
-    path = skill / 'SKILL.md'
-    if not path.is_file():
-        errors.append(f'{path}: missing SKILL.md')
-        continue
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
+
+
+def validate_skill(path: Path) -> list[str]:
+    errors = []
     text = path.read_text(encoding='utf-8')
-    match = re.match(r'\A---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n', text)
+    match = re.match(r'\A---\s*\n(.*?)\n---\s*(?:\n|\Z)', text, re.DOTALL)
     if not match:
-        errors.append(f'{path}: expected name and description frontmatter')
-    else:
-        name, description = match.groups()
-        if name != skill.name or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) or len(name) > 64:
-            errors.append(f'{path}: invalid name or name does not match directory')
-        if not description.strip() or len(description) > 1024:
-            errors.append(f'{path}: description must be 1–1024 characters')
-    if not re.search(r'^## Example request\s*$', text, re.M):
-        errors.append(f'{path}: missing Example request section')
-    if not re.search(r'^## (?:Output|Expected output)\s*$', text, re.M | re.I):
-        errors.append(f'{path}: missing Output section')
-for error in errors:
-    print(error, file=sys.stderr)
-print(f'Checked {len(skills)} skills; {len(errors)} errors')
-sys.exit(bool(errors))
+        return [f'{path}: missing YAML frontmatter']
+    try:
+        metadata = yaml.safe_load(match.group(1))
+    except yaml.YAMLError as exc:
+        return [f'{path}: invalid YAML frontmatter: {exc}']
+    if not isinstance(metadata, dict):
+        return [f'{path}: frontmatter must be a mapping']
+    name = metadata.get('name')
+    description = metadata.get('description')
+    if not isinstance(name, str) or name != path.parent.name or len(name) > 64 or not NAME.fullmatch(name):
+        errors.append(f'{path}: invalid name or name does not match directory')
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        errors.append(f'{path}: description must be a non-empty string of at most 1024 characters')
+    body = text[match.end():]
+    sections = re.split(r'^##\s+(.+?)\s*$', body, flags=re.MULTILINE)
+    pairs = list(zip(sections[1::2], sections[2::2]))
+    for label, titles in [('Example request', {'example request'}), ('Output', {'output', 'expected output'})]:
+        if not any(title.strip().lower() in titles and content.strip() for title, content in pairs):
+            errors.append(f'{path}: missing or empty {label} section')
+    return errors
+
+
+def main() -> int:
+    directory = ROOT / 'skills'
+    if not directory.is_dir():
+        print(f'{directory}: missing skills directory', file=sys.stderr)
+        return 1
+    skills = sorted(directory.iterdir())
+    errors = [] if skills else ['No skills found']
+    for skill in skills:
+        if not skill.is_dir():
+            errors.append(f'{skill}: expected a skill directory')
+        elif not (skill / 'SKILL.md').is_file():
+            errors.append(f'{skill}: missing SKILL.md')
+        else:
+            errors.extend(validate_skill(skill / 'SKILL.md'))
+    for error in errors:
+        print(error, file=sys.stderr)
+    print(f'Checked {len(skills)} skills; {len(errors)} errors')
+    return int(bool(errors))
+
+
+if __name__ == '__main__':
+    sys.exit(main())
