@@ -26,7 +26,11 @@ Open an issue to discuss substantial changes or a new skill before investing in 
 Run the validation locally with Python 3:
 
 ```sh
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests
 python3 scripts/validate_skills.py
 ```
 
 Open a pull request against `main` describing the user problem, your changes, and how you checked them. Include example prompts and describe any manual evaluation. CI validates the skill structure; maintainers review content and may request changes. There is no guaranteed review or response time. By submitting a contribution, you agree to license it under the repository's MIT license and confirm you have the right to submit it.
+
+For pull requests from external forks, GitHub Actions requires a maintainer to approve the workflow before CI runs. Checks may remain pending until that approval; a maintainer can review and approve the run from the pull request.
